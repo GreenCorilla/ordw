@@ -1,0 +1,40 @@
+[project]
+name = "onenote-troubleshooting-pipeline"
+version = "0.1.0"
+description = "Read SharePoint-hosted OneNote pages, store clean markdown in Delta, build a retrieval index, and expose a troubleshooting chat API."
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "deltalake>=0.19.0",
+    "fastapi>=0.111.0",
+    "httpx>=0.27.0",
+    "joblib>=1.4.0",
+    "markdownify>=0.13.0",
+    "msal>=1.30.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "pyarrow>=16.0.0",
+    "python-dotenv>=1.0.0",
+    "scikit-learn>=1.5.0",
+    "uvicorn[standard]>=0.30.0"
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.40.0"]
+dev = ["pytest>=8.2.0"]
+
+[project.scripts]
+onenote-pipeline = "onenote_troubleshooting.cli:main"
+
+[build-system]
+requires = ["setuptools>=70.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
