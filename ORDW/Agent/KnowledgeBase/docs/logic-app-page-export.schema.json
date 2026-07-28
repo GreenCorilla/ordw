@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ORDW OneNote Page Export",
+  "type": "object",
+  "required": ["pageId", "title"],
+  "properties": {
+    "pageId": {
+      "type": "string",
+      "description": "Stable OneNote page ID, SharePoint item ID, or Logic App-generated ID."
+    },
+    "title": {
+      "type": "string"
+    },
+    "html": {
+      "type": "string",
+      "description": "Raw OneNote page HTML. Preferred when available."
+    },
+    "markdown": {
+      "type": "string",
+      "description": "Optional pre-cleaned markdown. Used directly if supplied."
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "contentUrl": {
+      "type": "string"
+    },
+    "sectionName": {
+      "type": "string"
+    },
+    "notebookName": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "lastModifiedAt": {
+      "type": "string"
+    },
+    "siteId": {
+      "type": "string"
+    },
+    "sourceDocId": {
+      "type": "string"
+    }
+  }
+}

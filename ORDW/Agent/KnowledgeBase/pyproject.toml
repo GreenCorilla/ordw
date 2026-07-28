@@ -4,6 +4,9 @@ version = "0.1.0"
 description = "Read SharePoint-hosted OneNote pages, store clean markdown in Delta, build a retrieval index, and expose a troubleshooting chat API."
 requires-python = ">=3.10"
 dependencies = [
+    "azure-identity>=1.17.0",
+    "azure-search-documents>=12.0.0",
+    "azure-storage-blob>=12.20.0",
     "beautifulsoup4>=4.12.0",
     "deltalake>=0.19.0",
     "fastapi>=0.111.0",

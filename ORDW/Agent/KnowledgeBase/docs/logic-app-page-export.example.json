@@ -1,0 +1,12 @@
+{
+  "pageId": "ordw-example-page-001",
+  "title": "ORDW Refresh Troubleshooting",
+  "html": "<html><body><h1>ORDW Refresh Troubleshooting</h1><p>If the refresh fails, check the latest pipeline run and restart the failed activity.</p></body></html>",
+  "sourceUrl": "https://riotinto.sharepoint.com/sites/ORDW/example-page",
+  "sectionName": "Operations",
+  "notebookName": "ORDW Knowledge Base",
+  "createdAt": "2026-07-28T00:00:00Z",
+  "lastModifiedAt": "2026-07-28T00:00:00Z",
+  "siteId": "riotinto.sharepoint.com:/sites/ORDW",
+  "sourceDocId": "13C2CE08-9AD7-470A-9269-49B5BCE14107"
+}

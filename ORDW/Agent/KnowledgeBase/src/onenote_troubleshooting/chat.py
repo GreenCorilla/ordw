@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .azure_search import AzureSearchIndexer
 from .config import Settings
 from .index import RetrievalIndex, SearchResult
 
@@ -24,9 +25,10 @@ class TroubleshootingChat:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.index = RetrievalIndex(settings.retrieval_index_path)
+        self.azure_search = AzureSearchIndexer(settings)
 
     def answer(self, question: str, top_k: int = 5) -> ChatAnswer:
-        results = self.index.search(question, top_k=top_k)
+        results = self._retrieve(question, top_k=top_k)
         if not results:
             return ChatAnswer(
                 answer="I could not find a relevant OneNote passage for that question.",
@@ -43,7 +45,12 @@ class TroubleshootingChat:
         )
 
     def search(self, query: str, top_k: int = 5) -> list[dict[str, object]]:
-        return [result.to_dict() for result in self.index.search(query, top_k=top_k)]
+        return [result.to_dict() for result in self._retrieve(query, top_k=top_k)]
+
+    def _retrieve(self, query: str, top_k: int) -> list[SearchResult]:
+        if self.settings.retrieval_backend == "azure_search":
+            return self.azure_search.search(query, top_k=top_k)
+        return self.index.search(query, top_k=top_k)
 
     def _llm_answer(self, question: str, results: list[SearchResult]) -> str | None:
         key = self.settings.openai_api_key

@@ -14,9 +14,13 @@ class GraphTokenProvider:
 
     @property
     def authority(self) -> str:
+        if not self.settings.graph_tenant_id:
+            raise ValueError("GRAPH_TENANT_ID is required for Microsoft Graph ingestion.")
         return f"https://login.microsoftonline.com/{self.settings.graph_tenant_id}"
 
     def get_token(self) -> str:
+        if not self.settings.graph_client_id:
+            raise ValueError("GRAPH_CLIENT_ID is required for Microsoft Graph ingestion.")
         try:
             import msal
         except ImportError as exc:

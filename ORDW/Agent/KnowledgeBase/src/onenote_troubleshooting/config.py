@@ -15,8 +15,8 @@ class Settings(BaseSettings):
     graph_auth_mode: Literal["device_code", "client_credentials"] = Field(
         default="device_code", alias="GRAPH_AUTH_MODE"
     )
-    graph_tenant_id: str = Field(alias="GRAPH_TENANT_ID")
-    graph_client_id: str = Field(alias="GRAPH_CLIENT_ID")
+    graph_tenant_id: str | None = Field(default=None, alias="GRAPH_TENANT_ID")
+    graph_client_id: str | None = Field(default=None, alias="GRAPH_CLIENT_ID")
     graph_client_secret: SecretStr | None = Field(default=None, alias="GRAPH_CLIENT_SECRET")
     graph_scopes: str = Field(
         default="Notes.Read.All Sites.Read.All offline_access", alias="GRAPH_SCOPES"
@@ -30,6 +30,16 @@ class Settings(BaseSettings):
         default=Path("data/index/troubleshooting_index.joblib"),
         alias="RETRIEVAL_INDEX_PATH",
     )
+
+    azure_storage_account_url: str | None = Field(default=None, alias="AZURE_STORAGE_ACCOUNT_URL")
+    azure_storage_container: str | None = Field(default=None, alias="AZURE_STORAGE_CONTAINER")
+    azure_storage_prefix: str = Field(default="onenote/exports/", alias="AZURE_STORAGE_PREFIX")
+
+    azure_search_endpoint: str | None = Field(default=None, alias="AZURE_SEARCH_ENDPOINT")
+    azure_search_index_name: str | None = Field(default="ordw-knowledge-base", alias="AZURE_SEARCH_INDEX_NAME")
+    retrieval_backend: Literal["local", "azure_search"] = Field(default="local", alias="RETRIEVAL_BACKEND")
+    azure_search_admin_key: SecretStr | None = Field(default=None, alias="AZURE_SEARCH_ADMIN_KEY")
+    azure_search_query_key: SecretStr | None = Field(default=None, alias="AZURE_SEARCH_QUERY_KEY")
 
     openai_api_key: SecretStr | None = Field(default=None, alias="OPENAI_API_KEY")
     openai_base_url: str | None = Field(default=None, alias="OPENAI_BASE_URL")
